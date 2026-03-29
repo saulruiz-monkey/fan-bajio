@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard BAJIO — FANAFESA</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --b900:#0a1f4e;--b700:#1a4199;--b600:#2255c4;--b500:#3272e8;--b400:#5b90f0;
+  --b200:#bdd3fa;--b100:#deeafe;--b50:#f0f6ff;
+  --r500:#E24B4A;--r100:#fde8e8;
+  --g50:#f8fafc;--g100:#f0f4f8;--g200:#e2e8f0;--g400:#94a3b8;--g600:#475569;--g800:#1e293b;
+  --white:#fff;
+  --sh-sm:0 1px 3px rgba(10,31,78,.08),0 1px 2px rgba(10,31,78,.04);
+  --sh-md:0 4px 12px rgba(10,31,78,.10);
+  --r-sm:8px;--r-md:12px;--r-lg:16px;
+}
+body{font-family:"DM Sans",sans-serif;background:var(--g50);color:var(--g800);min-height:100vh;font-size:14px}
+
+/* HEADER */
+.hdr{background:linear-gradient(135deg,var(--b900) 0%,var(--b700) 60%,var(--b500) 100%);padding:2rem 2.5rem 3.5rem;position:relative;overflow:hidden}
+.hdr::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 70% 50%,rgba(50,114,232,.35),transparent 70%);pointer-events:none}
+.hdr::after{content:"";position:absolute;top:-60px;right:-60px;width:280px;height:280px;border-radius:50%;border:40px solid rgba(255,255,255,.04);pointer-events:none}
+.hdr-inner{position:relative;max-width:1220px;margin:0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.badge-live{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:100px;padding:4px 12px;font-size:11px;color:var(--b200);letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px;font-weight:500}
+.dot{width:6px;height:6px;border-radius:50%;background:#4ade80;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hdr-title{font-size:clamp(18px,4vw,28px);font-weight:600;color:#fff;line-height:1.2;margin-bottom:6px;letter-spacing:-.02em}
+.hdr-sub{font-size:13px;color:var(--b200);font-weight:300}
+.hdr-meta{text-align:right;color:var(--b200);font-size:12px;font-family:"DM Mono",monospace;line-height:1.8}
+.hdr-meta strong{color:#fff;font-size:20px;display:block;font-family:"DM Sans",sans-serif;font-weight:600}
+
+/* MAIN */
+main{max-width:1220px;margin:-1.5rem auto 0;padding:0 2rem 3rem}
+
+/* KPI CARDS */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:1.5rem}
+.kpi{background:var(--white);border-radius:var(--r-md);padding:1rem 1.25rem;box-shadow:var(--sh-sm);border:1px solid var(--g200);position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--r-md) var(--r-md) 0 0}
+.kpi.blue::before{background:var(--b500)}.kpi.red::before{background:var(--r500)}.kpi.green::before{background:#22c55e}.kpi.amber::before{background:#f59e0b}
+.kpi-lbl{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--g400);font-weight:500;margin-bottom:6px}
+.kpi-val{font-size:22px;font-weight:600;color:var(--g800);line-height:1;margin-bottom:4px}
+.kpi-sub{font-size:11px;color:var(--g400)}
+
+/* FILTER PANEL */
+.panel{background:var(--white);border-radius:var(--r-lg);padding:1.25rem 1.5rem;box-shadow:var(--sh-sm);border:1px solid var(--g200);margin-bottom:1.25rem}
+.filter-row{display:flex;flex-wrap:wrap;gap:.8rem;align-items:flex-end}
+.fg{display:flex;flex-direction:column;gap:5px}
+.flbl{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--g400);font-weight:500}
+.fsel{appearance:none;background:var(--g50);border:1px solid var(--g200);border-radius:var(--r-sm);padding:8px 28px 8px 12px;font-size:13px;font-family:"DM Sans",sans-serif;color:var(--g800);cursor:pointer;outline:none;min-width:130px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2394a3b8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 8px center}
+.fsel:focus{border-color:var(--b400);box-shadow:0 0 0 3px rgba(50,114,232,.12)}
+.budget-locked{display:flex;align-items:center;gap:8px;background:var(--b50);border:1px solid var(--b200);border-radius:var(--r-sm);padding:8px 14px;font-size:13px;font-family:"DM Mono",monospace;font-weight:600;color:var(--b700);min-width:160px;user-select:none}
+.lock-icon{font-size:12px;margin-left:auto;opacity:.6}
+.fbtn{padding:8px 18px;background:var(--b600);color:#fff;border:none;border-radius:var(--r-sm);font-size:13px;font-family:"DM Sans",sans-serif;font-weight:500;cursor:pointer;transition:background .15s;white-space:nowrap}
+.fbtn:hover{background:var(--b700)}
+.fbtn.sec{background:transparent;color:var(--g600);border:1px solid var(--g200)}
+.fbtn.sec:hover{background:var(--g100)}
+
+/* VIEW TOGGLE */
+.vtoggle{display:flex;background:var(--g100);border-radius:var(--r-sm);padding:3px;gap:2px}
+.vbtn{padding:6px 13px;border-radius:6px;border:none;background:transparent;font-size:12px;font-family:"DM Sans",sans-serif;font-weight:500;color:var(--g400);cursor:pointer;transition:all .15s;white-space:nowrap}
+.vbtn.active{background:var(--white);color:var(--b600);box-shadow:var(--sh-sm)}
+
+/* LEGEND */
+.legend-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+.legend-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.leg-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--g600)}
+.leg-sw{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.budget-pill{display:inline-flex;align-items:center;font-size:11px;color:var(--r500);font-family:"DM Mono",monospace;font-weight:500;background:var(--r100);padding:3px 10px;border-radius:100px;border:1px dashed var(--r500)}
+
+/* CHART CARD */
+.chart-card{background:var(--white);border-radius:var(--r-lg);padding:1.5rem;box-shadow:var(--sh-sm);border:1px solid var(--g200);margin-bottom:1.5rem}
+.sec-title{font-size:15px;font-weight:600;color:var(--g800);margin-bottom:4px}
+.sec-sub{font-size:12px;color:var(--g400);margin-bottom:1.25rem}
+
+/* PROGRESS ROWS */
+.prog-list{display:flex;flex-direction:column;gap:12px}
+.prog-row{display:grid;grid-template-columns:130px 1fr 72px 72px;align-items:center;gap:12px}
+.prog-label{font-size:12px;font-weight:500;color:var(--g600);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog-track{position:relative;height:20px;background:var(--g100);border-radius:6px;overflow:hidden}
+.prog-fill{height:100%;border-radius:6px;transition:width .4s cubic-bezier(.4,0,.2,1);min-width:2px}
+.prog-fill.under{background:var(--b500)}
+.prog-fill.over{background:var(--r500)}
+.prog-overflow{position:absolute;top:0;right:0;height:100%;display:flex;align-items:center;padding-right:6px;font-size:10px;font-weight:700;color:#fff;letter-spacing:.02em;pointer-events:none}
+.prog-track::after{content:"";position:absolute;top:0;right:0;width:2px;height:100%;background:rgba(0,0,0,.1)}
+.prog-pct{font-size:12px;font-weight:600;font-family:"DM Mono",monospace;text-align:right}
+.prog-pct.under{color:var(--b600)}
+.prog-pct.over{color:var(--r500)}
+.prog-amount{font-size:11px;color:var(--g400);font-family:"DM Mono",monospace;text-align:right;white-space:nowrap}
+.period-sep{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--g400);padding:10px 0 2px;border-top:1px solid var(--g100);margin-top:4px}
+.period-sep:first-child{border-top:none;padding-top:0;margin-top:0}
+
+/* PERIOD GRID */
+.period-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.period-card{background:var(--white);border-radius:var(--r-md);padding:1.25rem;box-shadow:var(--sh-sm);border:1px solid var(--g200)}
+.period-card-hdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+.period-name{font-size:13px;font-weight:600;color:var(--b700)}
+.period-total{font-size:13px;font-weight:600;font-family:"DM Mono",monospace}
+.period-total.over{color:var(--r500)}
+.period-total.under{color:var(--b700)}
+.status-badge{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:100px;font-size:10px;font-weight:600;letter-spacing:.03em;margin-top:4px}
+.status-badge.over{background:var(--r100);color:var(--r500)}
+.status-badge.under{background:var(--b100);color:var(--b700)}
+
+footer{max-width:1220px;margin:0 auto;padding:0 2rem 2rem;text-align:center;font-size:11px;color:var(--g400)}
+@media(max-width:700px){
+  main{padding:0 1rem 2rem}
+  .hdr{padding:1.5rem 1rem 3rem}
+  .prog-row{grid-template-columns:90px 1fr 60px 60px;gap:8px}
+  .prog-label{font-size:11px}
+  .prog-amount{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-inner">
+    <div>
+      <div class="badge-live"><span class="dot"></span>División activa</div>
+      <h1 class="hdr-title">Mantenimiento Vehicular — BAJIO</h1>
+      <p class="hdr-sub">FANAFESA · Enero – Marzo 2026</p>
+    </div>
+    <div class="hdr-meta">
+      <strong id="hdrTotal">$1,409,581</strong>
+      Gasto total acumulado<br>División BAJIO
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- KPIs -->
+  <div class="kpi-grid">
+    <div class="kpi blue"><div class="kpi-lbl">Gasto total</div><div class="kpi-val" id="kpiTotal">—</div><div class="kpi-sub">Selección actual</div></div>
+    <div class="kpi red"><div class="kpi-lbl">Sobre presupuesto</div><div class="kpi-val" id="kpiOver">—</div><div class="kpi-sub" id="kpiOverSub">períodos</div></div>
+    <div class="kpi green"><div class="kpi-lbl">Promedio período</div><div class="kpi-val" id="kpiAvg">—</div><div class="kpi-sub">por período</div></div>
+    <div class="kpi amber"><div class="kpi-lbl">Mejor período</div><div class="kpi-val" id="kpiBest">—</div><div class="kpi-sub" id="kpiBestLbl">—</div></div>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="panel">
+    <div class="filter-row">
+      <div class="fg">
+        <span class="flbl">Ver por</span>
+        <select class="fsel" id="fGran">
+          <option value="month">Mes</option>
+          <option value="week">Semana</option>
+          <option value="day">Día</option>
+        </select>
+      </div>
+      <div class="fg" id="grpFrom">
+        <span class="flbl">Desde</span>
+        <select class="fsel" id="fFrom">
+          <option value="2026-01">Enero 2026</option>
+          <option value="2026-02">Febrero 2026</option>
+          <option value="2026-03">Marzo 2026</option>
+        </select>
+      </div>
+      <div class="fg" id="grpTo">
+        <span class="flbl">Hasta</span>
+        <select class="fsel" id="fTo">
+          <option value="2026-01">Enero 2026</option>
+          <option value="2026-02">Febrero 2026</option>
+          <option value="2026-03" selected>Marzo 2026</option>
+        </select>
+      </div>
+      <div class="fg" id="grpDay" style="display:none">
+        <span class="flbl">Mes</span>
+        <select class="fsel" id="fDayMonth">
+          <option value="2026-01">Enero 2026</option>
+          <option value="2026-02">Febrero 2026</option>
+          <option value="2026-03">Marzo 2026</option>
+        </select>
+      </div>
+      <div class="fg">
+        <span class="flbl">Presupuesto objetivo</span>
+        <div class="budget-locked">$ 500,000 MXN<span class="lock-icon">🔒</span></div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:flex-end">
+        <button class="fbtn" id="btnApply">Aplicar</button>
+        <button class="fbtn sec" id="btnReset">Limpiar</button>
+      </div>
+      <div style="margin-left:auto;display:flex;align-items:flex-end">
+        <div class="vtoggle">
+          <button class="vbtn active" id="btnAll">Vista general</button>
+          <button class="vbtn" id="btnGrid">Por período</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEGEND -->
+  <div class="legend-bar">
+    <div class="legend-row">
+      <div class="leg-item"><div class="leg-sw" style="background:#E24B4A"></div>Supera $500K (&gt;100%)</div>
+      <div class="leg-item"><div class="leg-sw" style="background:#3272e8"></div>Dentro del presupuesto</div>
+    </div>
+    <div class="budget-pill">Objetivo fijo: $500,000</div>
+  </div>
+
+  <!-- COMBINED VIEW -->
+  <div class="chart-card" id="viewAll">
+    <div class="sec-title" id="cTitle">Gasto mensual — BAJIO</div>
+    <div class="sec-sub" id="cSub">100% = $500,000 MXN · Presupuesto objetivo fijo</div>
+    <div class="prog-list" id="progList"></div>
+  </div>
+
+  <!-- GRID VIEW -->
+  <div id="viewGrid" style="display:none">
+    <div style="font-size:15px;font-weight:600;color:#1e293b;margin-bottom:4px">Desglose por período</div>
+    <div style="font-size:12px;color:#94a3b8;margin-bottom:1rem">Cada tarjeta muestra el gasto individual contra el objetivo de $500,000</div>
+    <div class="period-grid" id="periodGrid"></div>
+  </div>
+</main>
+
+<footer>Dashboard BAJIO · FANAFESA · Enero–Marzo 2026 · Presupuesto objetivo fijo $500,000 MXN</footer>
+
+<script>
+const BUDGET = 500000;
+const DIV = "BAJIO";
+const RAW = {"2026-01-02": 30303.2, "2026-01-04": 30267.8, "2026-01-05": 62436.48, "2026-01-06": 11169.23, "2026-01-07": 3488.82, "2026-01-08": 38057.74, "2026-01-09": 0.0, "2026-01-11": 290.0, "2026-01-12": 9923.32, "2026-01-13": 69852.42, "2026-01-14": 0.0, "2026-01-15": 5269.2, "2026-01-16": 130.0, "2026-01-19": 41342.4, "2026-01-20": 21091.12, "2026-01-21": 2236.48, "2026-01-22": 0.0, "2026-01-23": 37261.26, "2026-01-25": 6509.92, "2026-01-26": 24703.36, "2026-01-27": 220219.63, "2026-01-28": 36621.2, "2026-01-29": 10953.88, "2026-01-30": 66.8, "2026-02-02": 6676.96, "2026-02-03": 42717.27, "2026-02-04": 400.0, "2026-02-05": 54015.98, "2026-02-06": 18292.01, "2026-02-07": 1620.0, "2026-02-09": 89639.0, "2026-02-10": 72591.64, "2026-02-11": 6021.93, "2026-02-12": 6530.8, "2026-02-13": 22650.86, "2026-02-14": 8202.94, "2026-02-15": 0.0, "2026-02-16": 14953.54, "2026-02-17": 10642.3, "2026-02-18": 15447.18, "2026-02-19": 10361.86, "2026-02-20": 29290.0, "2026-02-22": 92.8, "2026-02-23": 25602.0, "2026-02-24": 6569.08, "2026-02-25": 2920.88, "2026-02-26": 11600.0, "2026-02-27": 490.0, "2026-03-02": 18789.94, "2026-03-03": 798.66, "2026-03-04": 17694.64, "2026-03-05": 10268.32, "2026-03-06": 56863.2, "2026-03-07": 44185.56, "2026-03-09": 5332.0, "2026-03-10": 0.0, "2026-03-11": 23185.67, "2026-03-12": 798.66, "2026-03-13": 420.0, "2026-03-14": 0.0, "2026-03-17": 580.0, "2026-03-18": 15052.16, "2026-03-19": 27380.4, "2026-03-20": 33930.0, "2026-03-25": 28398.05, "2026-03-26": 0.0, "2026-03-27": 6380.0};
+const MONTHS = ["2026-01","2026-02","2026-03"];
+const MLBL = {"2026-01":"Enero","2026-02":"Febrero","2026-03":"Marzo"};
+const MON_S = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
+
+function pad2(n){ return String(n).padStart(2,"0"); }
+function dim(ym){ const [y,m]=ym.split("-").map(Number); return new Date(y,m,0).getDate(); }
+
+// Pre-build weeks per month
+const WK = {};
+MONTHS.forEach(ym => {
+  const [y,m] = ym.split("-").map(Number), d=dim(ym), weeks=[];
+  let s=1;
+  while(s<=d){
+    const dow=new Date(y,m-1,s).getDay(), e=Math.min(s+(dow===0?0:7-dow),d);
+    weeks.push({lbl:`${s}–${e} ${MON_S[m-1]}`,from:`${ym}-${pad2(s)}`,to:`${ym}-${pad2(e)}`});
+    s=e+1;
+  }
+  WK[ym]=weeks;
+});
+
+// Pre-sum months & weeks
+const MS={}, WS={};
+MONTHS.forEach(ym=>{
+  let t=0;
+  const f=`${ym}-01`, to=`${ym}-${pad2(dim(ym))}`;
+  for(const d in RAW){ if(d>=f&&d<=to) t+=RAW[d]; }
+  MS[ym]=t;
+  WK[ym].forEach(w=>{
+    let t=0; for(const d in RAW){ if(d>=w.from&&d<=w.to) t+=RAW[d]; } WS[w.from]=t;
+  });
+});
+
+let state={gran:"month",from:"2026-01",to:"2026-03",dayM:"2026-01",view:"all"};
+
+function getData(){
+  if(state.gran==="month"){
+    const ms=MONTHS.filter(m=>m>=state.from&&m<=state.to);
+    return {labels:ms.map(m=>MLBL[m]), vals:ms.map(m=>MS[m]||0)};
+  }
+  if(state.gran==="week"){
+    const ws=[];
+    MONTHS.filter(m=>m>=state.from&&m<=state.to).forEach(m=>WK[m].forEach(w=>ws.push(w)));
+    return {labels:ws.map(w=>w.lbl), vals:ws.map(w=>WS[w.from]||0)};
+  }
+  // day
+  const ym=state.dayM, d=dim(ym), days=[];
+  for(let i=1;i<=d;i++) days.push(`${ym}-${pad2(i)}`);
+  return {labels:days.map(d=>String(parseInt(d.slice(8)))), vals:days.map(d=>RAW[d]||0)};
+}
+
+const fmtN = v => "$"+Math.round(v).toLocaleString("es-MX");
+const fmtK = v => v>=1e6?"$"+(v/1e6).toFixed(2)+"M":v>=1e3?"$"+(v/1e3).toFixed(0)+"K":"$"+Math.round(v);
+
+function updateKPIs(vals){
+  const total=vals.reduce((a,b)=>a+b,0);
+  const over=vals.filter(v=>v>BUDGET).length;
+  const avg=vals.length?total/vals.length:0;
+  const best=vals.length?Math.min(...vals.filter(v=>v>0)):0;
+  const bestIdx=vals.indexOf(best);
+  document.getElementById("kpiTotal").textContent=fmtK(total);
+  document.getElementById("kpiOver").textContent=over;
+  document.getElementById("kpiOverSub").textContent=`de ${vals.length} períodos`;
+  document.getElementById("kpiAvg").textContent=fmtK(avg);
+  document.getElementById("kpiBest").textContent=fmtK(best);
+}
+
+function makeRow(label, value){
+  const pct=BUDGET>0?(value/BUDGET)*100:0;
+  const isOver=pct>100, fill=Math.min(pct,100), cls=isOver?"over":"under";
+  const div=document.createElement("div");
+  div.className="prog-row";
+  div.innerHTML=
+    `<div class="prog-label" title="${label}">${label}</div>`+
+    `<div class="prog-track">`+
+      `<div class="prog-fill ${cls}" style="width:${fill.toFixed(2)}%"></div>`+
+      (isOver?`<div class="prog-overflow">+${(pct-100).toFixed(0)}%</div>`:"")+
+    `</div>`+
+    `<div class="prog-pct ${cls}">${pct.toFixed(1)}%</div>`+
+    `<div class="prog-amount">${fmtK(value)}</div>`;
+  return div;
+}
+
+function renderAll(){
+  const {labels,vals}=getData();
+  updateKPIs(vals);
+  const granLbl={month:"mensual",week:"semanal",day:"diario"}[state.gran];
+  document.getElementById("cTitle").textContent=`Gasto ${granLbl} — $BAJIO`;
+  const list=document.getElementById("progList");
+  list.innerHTML="";
+  labels.forEach((lbl,i)=>list.appendChild(makeRow(lbl,vals[i])));
+}
+
+function renderGrid(){
+  const {labels,vals}=getData();
+  updateKPIs(vals);
+  const grid=document.getElementById("periodGrid");
+  grid.innerHTML="";
+  labels.forEach((lbl,i)=>{
+    const v=vals[i], pct=BUDGET>0?(v/BUDGET)*100:0, isOver=pct>100;
+    const card=document.createElement("div");
+    card.className="period-card";
+    card.innerHTML=
+      `<div class="period-card-hdr">`+
+        `<div>`+
+          `<div class="period-name">${lbl}</div>`+
+          `<div class="status-badge ${isOver?"over":"under"}">${isOver?"▲ Sobre presupuesto":"✓ En presupuesto"}</div>`+
+        `</div>`+
+        `<div class="period-total ${isOver?"over":"under"}">${fmtK(v)}</div>`+
+      `</div>`+
+      `<div class="prog-track" style="height:20px;">`+
+        `<div class="prog-fill ${isOver?"over":"under"}" style="width:${Math.min(pct,100).toFixed(2)}%;height:100%;border-radius:6px;min-width:2px"></div>`+
+        (isOver?`<div class="prog-overflow">+${(pct-100).toFixed(0)}%</div>`:"")+
+      `</div>`+
+      `<div style="display:flex;justify-content:space-between;margin-top:6px;font-size:11px;font-family:DM Mono,monospace;">`+
+        `<span style="color:#94a3b8">${fmtN(v)} / ${fmtN(BUDGET)}</span>`+
+        `<span style="font-weight:600;color:${isOver?"#E24B4A":"#2255c4"}">${pct.toFixed(1)}%</span>`+
+      `</div>`;
+    grid.appendChild(card);
+  });
+}
+
+function render(){ if(state.view==="all") renderAll(); else renderGrid(); }
+
+function syncFilters(){
+  const g=state.gran;
+  document.getElementById("grpFrom").style.display=g==="day"?"none":"";
+  document.getElementById("grpTo").style.display=g==="day"?"none":"";
+  document.getElementById("grpDay").style.display=g==="day"?"":"none";
+}
+
+document.getElementById("fGran").addEventListener("change",function(){
+  state.gran=this.value; syncFilters();
+});
+document.getElementById("btnApply").addEventListener("click",function(){
+  state.gran=document.getElementById("fGran").value;
+  state.from=document.getElementById("fFrom").value;
+  state.to=document.getElementById("fTo").value;
+  state.dayM=document.getElementById("fDayMonth").value;
+  if(state.from>state.to) state.to=state.from;
+  render();
+});
+document.getElementById("btnReset").addEventListener("click",function(){
+  document.getElementById("fGran").value="month";
+  document.getElementById("fFrom").value="2026-01";
+  document.getElementById("fTo").value="2026-03";
+  state={gran:"month",from:"2026-01",to:"2026-03",dayM:"2026-01",view:state.view};
+  syncFilters(); render();
+});
+document.getElementById("btnAll").addEventListener("click",function(){
+  state.view="all";
+  document.getElementById("viewAll").style.display="";
+  document.getElementById("viewGrid").style.display="none";
+  this.classList.add("active");
+  document.getElementById("btnGrid").classList.remove("active");
+  render();
+});
+document.getElementById("btnGrid").addEventListener("click",function(){
+  state.view="grid";
+  document.getElementById("viewAll").style.display="none";
+  document.getElementById("viewGrid").style.display="";
+  this.classList.add("active");
+  document.getElementById("btnAll").classList.remove("active");
+  render();
+});
+
+syncFilters();
+render();
+</script>
+</body>
+</html>
